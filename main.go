@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bufio"
 	"database/sql"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -60,4 +62,8 @@ func main() {
 	success, skipped, total := ProcessStickers(client, rows, skipList)
 
 	log.Printf("处理完成：成功 %d，跳过 %d，总计 %d", success, skipped, total)
+
+	// 按任意键退出
+	fmt.Println("\n按回车键退出...")
+	bufio.NewReader(os.Stdin).ReadBytes('\n')
 }
